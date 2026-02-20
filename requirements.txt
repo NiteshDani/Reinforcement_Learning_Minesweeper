@@ -1,0 +1,22 @@
+# Core dependencies
+numpy>=1.24.0
+gymnasium>=0.29.0
+
+# Deep Learning
+torch>=2.0.0
+torchvision>=0.15.0
+
+# Plotting and visualization
+matplotlib>=3.7.0
+seaborn>=0.12.0
+
+# Testing
+pytest>=7.4.0
+pytest-cov>=4.1.0
+
+# Utilities
+tqdm>=4.65.0
+pandas>=2.0.0
+
+# Optional: For tensorboard logging
+tensorboard>=2.13.0

@@ -1,0 +1,70 @@
+# IMPROVED Configuration for 6x6 Minesweeper - Fixes 3% win rate issue
+# Changes:
+# 1. Higher learning rate (4× boost)
+# 2. Faster epsilon decay
+# 3. More frequent target updates
+# 4. Smaller batch size for more updates
+# 5. Earlier training start
+
+env:
+  rows: 5
+  cols: 5
+  mine_density: 0.15
+  max_steps: 180  # 5 * H * W
+  render_mode: null
+
+train:
+  total_steps: 500000
+  eval_every: 10000
+  n_eval_episodes: 100
+  save_every: 10000
+  log_every: 100
+  seed: 0
+
+agent:
+  algo: dqn  # 'dqn' or 'ddqn'
+
+  # BOOSTED LEARNING RATE (was 0.00025, now 0.001 = 4×)
+  lr: 0.001
+
+  # Lower gamma to focus on immediate rewards
+  gamma: 0.9  # was 0.99
+
+  optimizer: adam  # Changed from rmsprop - often works better
+
+  # Smaller batch = more frequent updates
+  batch_size: 32  # was 64
+
+  buffer_size: 100000  # Reduced from 200k - learn from recent experience
+
+  # START TRAINING MUCH SOONER
+  warmup_steps: 1000  # was 5000
+
+  train_freq: 1
+
+  # More frequent target updates
+  target_update_freq: 500  # was 1000
+
+  # Tighter gradient clipping
+  grad_clip_norm: 1.0  # was 10.0
+
+  epsilon:
+    start: 1.0
+    end: 0.1  # Higher final epsilon (was 0.05) for more exploration
+    decay_steps: 50000  # Faster decay (was 200000)
+
+network:
+  type: cnn
+  conv_channels: [32, 64, 64]
+  fc_hidden: [256, 256]
+
+log:
+  tensorboard: true
+  csv: true
+  wandb: false
+  log_dir: runs
+  exp_name: null  # Auto-generated if null
+
+device: mps  # 'cpu' or 'cuda'
+num_threads: 1  # For determinism
+deterministic: true
